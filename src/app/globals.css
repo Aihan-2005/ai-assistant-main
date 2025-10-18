@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+
+
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+@keyframes gradient-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(370deg);
+  }
+}
+
+.animate-gradient-rotate {
+  animation: gradient-rotate 6s linear infinite;
+}
+
+.animation-delay-3000 {
+  animation-delay: -3s;
+}
+
+
+.gradient-layer-1 {
+  z-index: 1;
+}
+
+.gradient-layer-2 {
+  z-index: 2;
+}
+
+.form-container {
+  z-index: 10;
+}
+
+.register-box {
+  position: relative;
+  background: #1c1c1c;
+  border-radius: 50px 5px;
+  overflow: hidden;
+}
+
+.register-gradient-1 {
+  background: linear-gradient(60deg, transparent, #45f3ff, #45f3ff);
+}
+
+.register-gradient-2 {
+  background: linear-gradient(60deg, transparent, #45f3ff, #45f3ff);
+}
+
+.welcome-box {
+  position: relative;
+  background: #1c1c1c;
+  border-radius: 50px 5px;
+  overflow: hidden;
+}
+
+.welcome-gradient-1 {
+  background: linear-gradient(60deg, transparent, #45f3ff, #45f3ff);
+}
+
+.welcome-gradient-2 {
+  background: linear-gradient(60deg, transparent, #45f3ff, #45f3ff);
+}
