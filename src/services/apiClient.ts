@@ -2,9 +2,8 @@
  * Global API client (Type-safe Fetch Wrapper)
  * Handles base URLs, headers, and errors consistently.
  */
-
 export const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
 
 /**
  * Universal fetch client with full TypeScript typing
@@ -16,16 +15,16 @@ export async function apiClient<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const fullUrl = `${BASE_URL}${endpoint}`;
-  
+
   const response = await fetch(fullUrl, {
     headers: {
       "Content-Type": "application/json",
       ...(options.headers || {}),
     },
+    credentials: "include", 
     ...options,
   });
 
-  // Handle HTTP error responses
   if (!response.ok) {
     const errText = await response.text();
     throw new Error(`Request failed: ${response.status} - ${errText}`);

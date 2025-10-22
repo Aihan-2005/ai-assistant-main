@@ -1,8 +1,7 @@
 /**
  * Auth Service layer — clean abstraction above apiClient.
- * Keeps endpoints centralized and easily reusable.
+ * No tokens saved in localStorage — Access token kept in memory.
  */
-
 import { apiClient } from "./apiClient";
 import {
   LoginRequest,
@@ -12,58 +11,55 @@ import {
   AuthUser,
 } from "@/types/auth";
 
-/**
- * Calls POST /api/auth/login
- */
-export async function login(data: LoginRequest): Promise<LoginResponse> {
-  return apiClient<LoginResponse>("/auth/login", {
+let accessToken: string | null = null; // نگهداری در حافظه (Runtime)
+
+// Login — Refresh token از بک‌اند توی HttpOnly Cookie
+export async function login(data: LoginRequest): Promise<void> {
+  const res = await apiClient<LoginResponse>("/auth/login", {
     method: "POST",
     body: JSON.stringify(data),
   });
+
+  if (res.success && res.token) {
+    accessToken = res.token; // ذخیره فقط در مموری
+  } else {
+    throw new Error(res.message || "Login failed");
+  }
 }
 
-/**
- * Calls POST /api/auth/register
- */
-export async function register(
-  data: RegisterRequest
-): Promise<RegisterResponse> {
-  return apiClient<RegisterResponse>("/auth/register", {
+// Register
+export async function register(data: RegisterRequest): Promise<void> {
+  const res = await apiClient<RegisterResponse>("/auth/register", {
     method: "POST",
     body: JSON.stringify(data),
   });
+
+  if (!res.success) {
+    throw new Error(res.message || "Register failed");
+  }
 }
 
-/**
- * Extracts user information from stored JWT.
- * Returns `AuthUser | null` instead of `any`.
- */
-export function getCurrentUser(): AuthUser | null {
-  if (typeof window === "undefined") return null;
-
-  const token = localStorage.getItem("token");
-  if (!token) return null;
-
+// Get Current User — فقط از بک‌اند
+export async function getCurrentUser(): Promise<AuthUser | null> {
   try {
-    // Decode base64 payload part of JWT
-    const base64Payload = token.split(".")[1];
-    const jsonPayload = JSON.parse(atob(base64Payload));
-
-    // Try to infer user data if embedded in payload
-    const { user } = jsonPayload as { user?: AuthUser };
-    return user ?? null;
-  } catch (error) {
-    console.warn("Failed to parse token:", error);
+    const user = await apiClient<AuthUser>("/auth/me", {
+      method: "GET",
+      headers: accessToken
+        ? { Authorization: `Bearer ${accessToken}` }
+        : {},
+    });
+    return user || null;
+  } catch {
     return null;
   }
 }
 
-/**
- * Logout helper — clears stored JWT and redirects to login.
- */
-export function logout(): void {
-  if (typeof window !== "undefined") {
-    localStorage.removeItem("token");
-    window.location.href = "/";
+// Logout — فقط پاک کردن توکن مموری و درخواست بک‌اند برای حذف کوکی
+export async function logout(): Promise<void> {
+  accessToken = null;
+  try {
+    await apiClient("/auth/logout", { method: "POST" });
+  } catch {
+    /* silent */
   }
 }
