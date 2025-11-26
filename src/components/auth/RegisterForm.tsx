@@ -66,7 +66,7 @@ export default function WelcomeForm() {
           </div>
 
           <div className="flex justify-center mb-5">
-            <img
+            <image
               src="/img/photo21446213822.jpg"
               alt="logo"
               className="rounded-full w-[130px] h-[130px] object-cover"
@@ -83,7 +83,7 @@ export default function WelcomeForm() {
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full outline-none text-right text-white placeholder-[#cdd1d2] bg-transparent"
               />
-              <img
+              <image
                 src="/img/icons8-user-32.png"
                 alt="user"
                 className="w-7 h-7 ml-4 opacity-90"
@@ -99,7 +99,7 @@ export default function WelcomeForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full outline-none text-white placeholder-[#cdd1d2] text-right bg-transparent"
               />
-              <img
+              <image
                 src={showPassword ? "/img/icons8-hide-48.png" : "/img/icons8-eye-48.png"}
                 alt="toggle"
                 className="w-6 h-6 ml-3 cursor-pointer opacity-80 hover:opacity-100"
