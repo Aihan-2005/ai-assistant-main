@@ -1,6 +1,6 @@
 # Persian AI assistant interface
 
-A Persian-language Next.js frontend with a welcome page, registration and login forms, and a chat workspace. The account forms call an external API. The chat screen includes a message input and media-generation cards, but message submission and model inference are not wired up.
+A Persian-language Next.js frontend with account screens and a chat workspace. The home, login and registration screens currently submit the login flow to an external API. A separate registration helper is defined in the service layer. The chat screen includes a message input and media-generation cards, but message submission and model inference are not wired up.
 
 ## Run the frontend
 
