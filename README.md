@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Persian AI assistant interface
 
-## Getting Started
+A Persian-language Next.js frontend with a welcome page, registration and login forms, and a chat workspace. The account forms call an external API. The chat screen includes a message input and media-generation cards, but message submission and model inference are not wired up.
 
-First, run the development server:
+## Run the frontend
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Visit `/chat` to preview the workspace. For account flows, set `NEXT_PUBLIC_API_URL` in `.env.local` before starting Next.js. Its default is `http://localhost:5000/api/v1`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Account API contract
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Operation | Request relative to the API base |
+| --- | --- |
+| Register | `POST /auth/register` |
+| Sign in | `POST /auth/login` |
+| Read the current user | `GET /auth/me` |
+| Sign out | `POST /auth/logout` |
 
-## Learn More
+The fetch wrapper includes cookies. The auth service keeps the access token in memory and adds it to the current-user request. A backend on a different origin must accept credentialed browser requests from the frontend origin.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [request wrapper](src/services/apiClient.ts), [authentication service](src/services/authService.ts) and [chat component](src/components/chat/ChatContainer.tsx).
